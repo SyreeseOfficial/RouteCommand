@@ -43,6 +43,7 @@
     </symbol>
     <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-shelf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M3 20V6h6v14M15 20V6h6v14"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
     <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
@@ -111,6 +112,12 @@
           </span>
           <span class="nav-item__label">Credits</span>
         </button>
+        <button class="nav-item" data-view="holes">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#i-shelf"/></svg>
+          </span>
+          <span class="nav-item__label">Holes</span>
+        </button>
         <button class="nav-item" data-view="donations">
           <span class="nav-item__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>
@@ -153,6 +160,12 @@
             <svg viewBox="0 0 24 24"><use href="#i-tag"/></svg>
           </span>
           <span class="nav-item__label">Credits</span>
+        </button>
+        <button class="nav-item" data-view="holes">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#i-shelf"/></svg>
+          </span>
+          <span class="nav-item__label">Holes</span>
         </button>
         <button class="nav-item" data-view="donations">
           <span class="nav-item__icon" aria-hidden="true">
@@ -358,6 +371,72 @@
             <p class="success-state__msg"><span data-recipient></span> has your credit request.</p>
             <div class="credit-success-summary" id="credit-success-summary"></div>
             <button class="btn btn--red btn--full" id="credit-submit-another-btn">Submit another credit</button>
+            <button class="btn btn--link" data-goto-history>View in history</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- HOLES VIEW -->
+      <section id="holes-view" class="view" aria-label="Holes">
+        <div class="view__header">
+          <h2 class="view__title">Holes</h2>
+          <p class="view__sub">Report missing or low product to <span data-recipient></span>.</p>
+        </div>
+
+        <div class="form-card" id="hole-form-card">
+          <form id="hole-form" class="form-grid" novalidate>
+
+            <!-- Store -->
+            <div class="form-group">
+              <label class="form-label" for="hole-store-input">Store <span class="form-label--optional phone-only">· sent to <span data-recipient></span></span></label>
+              <div class="store-search-wrap">
+                <input
+                  type="text"
+                  class="form-input"
+                  id="hole-store-input"
+                  placeholder="Search store…"
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  inputmode="search"
+                  enterkeyhint="next"
+                />
+                <div class="store-suggestions hidden" id="hole-store-suggestions" role="listbox" aria-label="Store suggestions"></div>
+              </div>
+            </div>
+
+            <!-- Hole items -->
+            <div class="form-group">
+              <div class="credit-items-label">
+                <span class="form-label">Hole items</span>
+                <span class="credit-items-count" id="hole-items-count">1 item</span>
+              </div>
+              <div id="hole-items-list"></div>
+              <button type="button" class="btn btn--outline btn--full btn--add-item" id="add-hole-item-btn">+ Add another item</button>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label class="form-label" for="hole-notes">Notes <span class="form-label--optional">(optional)</span></label>
+              <textarea class="form-textarea" id="hole-notes" placeholder="Any extra context…" rows="2"></textarea>
+            </div>
+
+            <div class="submit-bar">
+              <button type="submit" class="btn btn--red btn--full" id="hole-submit-btn" data-label="Submit holes">Submit holes</button>
+            </div>
+
+          </form>
+
+          <!-- SUCCESS STATE -->
+          <div id="hole-success-state" class="success-state hidden" aria-live="polite">
+            <div class="success-state__icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><use href="#icon-check"/></svg>
+            </div>
+            <h3 class="success-state__title">Holes reported</h3>
+            <p class="success-state__msg"><span data-recipient></span> has your hole report.</p>
+            <div class="credit-success-summary" id="hole-success-summary"></div>
+            <button class="btn btn--red btn--full" id="hole-submit-another-btn">Report another</button>
             <button class="btn btn--link" data-goto-history>View in history</button>
           </div>
         </div>

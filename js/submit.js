@@ -14,7 +14,7 @@ export function loadDraft(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
 }
 /* An untouched form also autosaves; only announce a draft that holds something the user typed */
-export const draftFilled = (d) => !!(d.store || d.notes || d.items?.some(i => ['upc', 'name', 'weight', 'sellby'].some(k => i.values[k])));
+export const draftFilled = (d) => !!(d.store || d.notes || d.items?.some(i => ['upc', 'name', 'weight', 'sellby', 'qtyleft'].some(k => i.values[k])));
 /* "Draft restored · Clear" at the top of a form; onClear resets the form (which removes the note too) */
 export function showDraftNote(formEl, onClear) {
   formEl.querySelector('.draft-note')?.remove();

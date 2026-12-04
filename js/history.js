@@ -2,6 +2,7 @@
 import { $, esc, today, confirmDialog, showToast, HISTORY_KEY } from './util.js';
 import { navigateTo } from './nav.js';
 import { summaryHTML } from './summary.js';
+import { reportAgain } from './holes.js';
 import { outbox, queuedCount } from './outbox.js';
 import { flushQueue, updateQueueBadge, updateOnlineState, requestSync } from './queue.js';
 
@@ -120,6 +121,7 @@ export function renderHistory() {
     const btn = (attr, label, cls = '') => `<button type="button" class="btn btn--outline ${cls}" ${attr}="${entry.id}">${label}</button>`;
     const buttons = [
       status === 'failed' && entry.submissionId && btn('data-retry', 'Retry', 'history-retry'),
+      entry.type === 'Holes' && entry.data && btn('data-again', 'Report again'),
       entry.data && btn('data-copy', 'Copy details'),
     ].filter(Boolean).join('');
     const actions = buttons ? `<div class="history-actions">${buttons}</div>` : '';
@@ -142,6 +144,11 @@ submissionHistoryEl.addEventListener('click', (e) => {
   if (e.target.closest('[data-goto]')) navigateTo('receipts');
   const btn = e.target.closest('[data-retry]');
   if (btn) retryHistoryRow(Number(btn.dataset.retry));
+  const again = e.target.closest('[data-again]');
+  if (again) {
+    const entry = loadHistory().find(h => h.id === Number(again.dataset.again));
+    if (entry) reportAgain(entry.data);
+  }
   const copy = e.target.closest('[data-copy]');
   if (copy) copyHistoryRow(Number(copy.dataset.copy), copy.closest('details'));
   const del = e.target.closest('[data-delete]');

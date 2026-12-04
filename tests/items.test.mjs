@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { fakeEl } from './_env.mjs';
 const { collectCreditItems } = await import('../js/credits.js');
 const { collectDonationItems } = await import('../js/donations.js');
+const { collectHoleItems } = await import('../js/holes.js');
 
 /* An item row whose querySelector answers by data-fname, like the real markup */
 const row = (type, fields) => {
@@ -41,4 +42,23 @@ test('donation items: only a leading number is a UPC', () => {
 
 test('donation items: missing name or sell-by returns null', () => {
   assert.equal(collectDonationItems(list(row('chub', { name: '', qty: '1', sellby: '', reason: 'Other' }))), null);
+});
+
+test('hole items: quantity left is sent only when Low', () => {
+  assert.deepEqual(collectHoleItems(list(
+    row('retail', { name: ' 278 Ovengold Turkey ', status: 'Low', qtyleft: '2' }),
+    row('chub',   { name: 'Ham', status: 'Out', qtyleft: '5' }),
+  )), [
+    { type: 'Retail',      product: '278 Ovengold Turkey', status: 'Low', qtyLeft: '2' },
+    { type: 'Chub / Deli', product: 'Ham',                 status: 'Out', qtyLeft: '' },
+  ]);
+});
+
+test('hole items: missing product or a bad quantity is flagged, not changed', () => {
+  for (const qtyleft of ['0', '-1', '1.5', 'two']) {
+    const bad = row('retail', { name: '', status: 'Low', qtyleft });
+    assert.equal(collectHoleItems(list(bad)), null);
+    assert.ok(bad.els.name._err && bad.els.qtyleft._err);
+    assert.equal(bad.els.qtyleft.value, qtyleft);
+  }
 });

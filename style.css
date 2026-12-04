@@ -1336,6 +1336,7 @@ details[open] > .bookmark-guide__title::after { transform: rotate(180deg); }
 .history-type--receipt  { color: var(--color-gold-text); }
 .history-type--credit   { color: var(--color-red-text); }
 .history-type--donation { color: var(--color-blue-text); }
+.history-type--holes    { color: var(--color-text); }
 
 /* ── Inline errors, amount prefix, history rows, install tip ── */
 .field-error {
