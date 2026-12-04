@@ -62,7 +62,7 @@ function createCreditItemHTML(id) {
       <div class="item-card__header">
         <div class="pill-toggle" role="group" aria-label="Item type">
           <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-type-btn="retail">Retail</button>
-          <button type="button" class="pill-toggle__btn" aria-pressed="false" data-type-btn="chub">Chub / Deli</button>
+          <button type="button" class="pill-toggle__btn" aria-pressed="false" data-type-btn="chub">Chub</button>
         </div>${ITEM_BUTTONS_HTML}
       </div>
       <div data-fields-type="retail">
@@ -81,6 +81,7 @@ function createCreditItemHTML(id) {
             <input type="text" class="form-input" id="ci-${id}-name" placeholder="Search item or UPC…" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="next" data-fname="name" />
             <div class="store-suggestions hidden" role="listbox" aria-label="Item suggestions"></div>
           </div>
+          <p class="field-hint">Don't know the item number? Type any name or description and submit it.</p>
         </div>
         <div class="item-field">
           <label class="item-field__label" for="ci-${id}-weight">Weight (lbs)</label>
@@ -122,16 +123,14 @@ export function collectCreditItems(listEl = creditList.el) {
 
 function handleCreditSubmit(e) {
   e.preventDefault();
-  const dateEl     = $('credit-date');
   const storeInput = $('credit-store-input');
   let valid = true;
-  if (!dateEl.value) valid = markInvalid(dateEl, 'Pick a date');
   if (!storeInput.value.trim()) valid = markInvalid(storeInput, 'Choose or type a store');
   const items = collectCreditItems();
   if (!valid || !items) { focusFirstInvalid($('credit-form')); return; }
 
   const store = storeInput.value.trim();
-  const date  = dateEl.value;
+  const date  = today();
   rememberStore(store);
   submitForm({
     draftKey:    CREDIT_DRAFT_KEY,
@@ -150,7 +149,6 @@ function handleCreditSubmit(e) {
 function resetCreditForm() {
   $('credit-form').querySelector('.draft-note')?.remove();
   localStorage.removeItem(CREDIT_DRAFT_KEY);
-  $('credit-date').value = today();
   $('credit-store-input').value = '';
   updateStoreNote();
   $('credit-notes').value = '';
@@ -160,8 +158,6 @@ function resetCreditForm() {
 }
 
 export function initCredits() {
-  $('credit-date').value = today();
-
   creditList = createItemList({ listId: 'credit-items-list', countId: 'credit-items-count', buildHTML: createCreditItemHTML });
   const draft = loadDraft(CREDIT_DRAFT_KEY);
   if (draft) {

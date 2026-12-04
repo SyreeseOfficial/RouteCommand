@@ -95,10 +95,8 @@ let stampedDay = today();
 document.addEventListener('visibilitychange', () => {
   const now = today();
   if (document.hidden || now === stampedDay) return;
-  ['receipt-date', 'credit-date'].forEach(id => {
-    const el = $(id);
-    if (el && el.value === stampedDay) el.value = now;
-  });
+  const el = $('receipt-date');
+  if (el && el.value === stampedDay) el.value = now;
   stampedDay = now;
 });
 
