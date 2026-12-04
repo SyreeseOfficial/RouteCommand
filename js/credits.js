@@ -51,7 +51,7 @@ function initStoreSearch() {
 }
 
 const CREDIT_LAST_REASON_KEY = 'rc_credit_last_reason';
-const CREDIT_REASONS = ['10-Day', 'Expired', 'Damaged Packaging', 'Poor Quality', 'Bad Seal', 'Other'];
+const CREDIT_REASONS = ['10-Day', 'Damaged Packaging', 'Poor Quality', 'Other'];
 
 function createCreditItemHTML(id) {
   const saved = localStorage.getItem(CREDIT_LAST_REASON_KEY);

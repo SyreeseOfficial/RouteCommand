@@ -30,6 +30,7 @@ function createDonationItemHTML(id) {
           <input type="text" class="form-input" id="di-${id}-name" placeholder="Search item or UPC…" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="next" data-fname="name" />
           <div class="store-suggestions hidden" role="listbox" aria-label="Item suggestions"></div>
         </div>
+        <p class="field-hint${defaultType === 'chub' ? '' : ' hidden'}" data-fields-type="chub">Don't know the item number? Type any name or description and submit it.</p>
       </div>
       <div class="item-card__row">
         <div class="item-field">
