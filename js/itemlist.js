@@ -1,4 +1,4 @@
-/* Route Command — credit/donation item lists and suggestion boxes */
+/* Route Command — credit/donation/holes item lists and suggestion boxes */
 import { $, esc, plural, clearInvalid, catalog, isDataReady, setPill, showToast } from './util.js';
 
 /* Every space-separated word must appear somewhere in the entry */
@@ -101,7 +101,7 @@ export const qtyFieldHTML = () => `
     </div>
   </div>`;
 
-/* One add/remove/count/suggest/type-toggle implementation for the credit and donation item lists. */
+/* One add/remove/count/suggest/type-toggle implementation for the credit, donation and holes item lists. */
 export function createItemList({ listId, countId, buildHTML, onType }) {
   const el = $(listId);
   let counter = 0;
@@ -121,6 +121,16 @@ export function createItemList({ listId, countId, buildHTML, onType }) {
     item.querySelectorAll('[data-fields-type]').forEach(f => f.classList.toggle('hidden', f.dataset.fieldsType !== type));
   };
 
+  /* Holes' second toggle (Out / Low). The value lives in a hidden data-fname="status" input, so drafts and duplicate keep it */
+  const setStatus = (item, status) => {
+    item.querySelectorAll('[data-status-btn]').forEach(b => setPill(b, b.dataset.statusBtn === status));
+    const field = item.querySelector('[data-fname="status"]');
+    if (!field) return;
+    field.value = status;
+    item.querySelector('[data-low-only]').classList.toggle('hidden', status !== 'Low');
+    if (status !== 'Low') item.querySelector('[data-fname="qtyleft"]').value = '';
+  };
+
   /* Draft support: plain-data snapshot of every item, and the reverse */
   const serializeItem = (item) => ({
     type:   item.querySelector('.pill-toggle__btn--active')?.dataset.typeBtn,
@@ -132,6 +142,7 @@ export function createItemList({ listId, countId, buildHTML, onType }) {
       const f = item.querySelector(`[data-fname="${k}"]`);
       if (f) f.value = v;
     });
+    if (values.status) setStatus(item, values.status);
   };
   const serialize = () => [...el.children].map(serializeItem);
   const restore = (items) => {
@@ -141,7 +152,7 @@ export function createItemList({ listId, countId, buildHTML, onType }) {
   };
 
   /* A copy right below the original with its type, reason and date; the product and the amounts are what changes between lines */
-  const PER_LINE = ['upc', 'name', 'qty', 'weight'];
+  const PER_LINE = ['upc', 'name', 'qty', 'weight', 'qtyleft'];
   const duplicate = (item) => {
     const { type, values } = serializeItem(item);
     add();
@@ -174,6 +185,8 @@ export function createItemList({ listId, countId, buildHTML, onType }) {
       if (onType) onType(typeBtn.dataset.typeBtn);
       return;
     }
+    const statusBtn = e.target.closest('[data-status-btn]');
+    if (statusBtn) { setStatus(statusBtn.closest('[data-id]'), statusBtn.dataset.statusBtn); return; }
     const dup = e.target.closest('[data-duplicate]');
     if (dup) { duplicate(dup.closest('[data-id]')); return; }
     const step = e.target.closest('.qty-stepper__btn');

@@ -5,7 +5,7 @@ const navItems         = document.querySelectorAll('.nav-item[data-view]');   //
 const mobileMenu       = document.getElementById('mobile-menu');
 const views            = document.querySelectorAll('.view');
 
-export const VALID_VIEWS = new Set(['credits', 'donations', 'receipts', 'history', 'settings']);
+export const VALID_VIEWS = new Set(['credits', 'holes', 'donations', 'receipts', 'history', 'settings']);
 
 export function navigateTo(viewId, updateHistory = true, moveFocus = true) {
   /* Hide all views; a confirmation left behind in the one being left goes back to a fresh form */

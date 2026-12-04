@@ -9,6 +9,7 @@ import { startQueue, updateOnlineState } from './js/queue.js';
 import { renderHistory } from './js/history.js';
 import { initIdentity, initBookmarkGuide } from './js/settings.js';
 import { initCredits } from './js/credits.js';
+import { initHoles } from './js/holes.js';
 import { initDonations } from './js/donations.js';
 import './js/receipts.js';
 
@@ -113,6 +114,7 @@ function onAppReady() {
   initBookmarkGuide();
   loadPersistedData();
   initCredits();
+  initHoles();
   initDonations();
   startQueue();
   const seg = window.location.pathname.slice(1);

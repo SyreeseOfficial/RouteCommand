@@ -21,3 +21,14 @@ test('summaryHTML donation: UPC and name joined, quantity shown', () => {
   assert.match(html, /123 — Ham/);
   assert.match(html, /x2/);
 });
+
+test('summaryHTML holes: status shown, quantity left only when given, text escaped', () => {
+  const html = summaryHTML('Holes', { store: 'QFC', date: '2026-10-08', items: [
+    { type: 'Retail', product: '<img>', status: 'Low', qtyLeft: '2' },
+    { type: 'Chub / Deli', product: 'Ham', status: 'Out', qtyLeft: '' },
+  ] });
+  assert.ok(!html.includes('<img>'));
+  assert.equal(html.match(/ left</g).length, 1);
+  assert.match(html, />Low</);
+  assert.match(html, />Out</);
+});

@@ -1,54 +1,8 @@
 /* Route Command — credits form */
-import { $, today, catalog, plural, getName, markInvalid, focusFirstInvalid, enterAsNext } from './util.js';
+import { $, today, plural, getName, markInvalid, focusFirstInvalid, enterAsNext } from './util.js';
 import { submitForm, autosaveDraft, loadDraft, draftFilled, showDraftNote } from './submit.js';
-import { createItemList, ITEM_BUTTONS_HTML, qtyFieldHTML, searchStores, runSearch, showSuggestions, hideSuggestions, pickSuggestion, suggestionKeydown } from './itemlist.js';
-
-/* Last 3 stores sent to, offered when the field is focused and empty (72 stores is too many to browse) */
-const RECENT_STORES_KEY = 'rc_recent_stores';
-const recentStores = () => { try { return JSON.parse(localStorage.getItem(RECENT_STORES_KEY)) || []; } catch { return []; } };
-async function rememberStore(store) {
-  if (!(await catalog('stores')).includes(store)) return;   // typed one-offs and typos aren't worth suggesting
-  localStorage.setItem(RECENT_STORES_KEY, JSON.stringify([store, ...recentStores().filter(s => s !== store)].slice(0, 3)));
-}
-
-/* A store that isn't in the list goes to the sheet as typed: say so, once the rep has left the field */
-let noteEl;
-function storeNote() {
-  if (!noteEl) {
-    noteEl = document.createElement('p');
-    noteEl.className = 'field-hint';
-    $('credit-store-input').closest('.store-search-wrap').insertAdjacentElement('afterend', noteEl);
-  }
-  return noteEl;
-}
-async function updateStoreNote() {
-  const val = $('credit-store-input').value.trim();
-  storeNote().textContent = val && !(await catalog('stores')).includes(val) ? 'Not in the store list. Sending as typed.' : '';
-}
-
-function initStoreSearch() {
-  const input = $('credit-store-input');
-  const box   = $('store-suggestions');
-
-  const showRecent = () => { const r = recentStores(); if (r.length && !input.value.trim()) showSuggestions(input, box, r); };
-  input.addEventListener('focus', showRecent);
-  input.addEventListener('input', () => {
-    storeNote().textContent = '';   // re-checked when the rep leaves the field, not mid-word
-    if (input.value.trim()) runSearch(input, box, searchStores, 'No match. Check the spelling or use the exact store name'); else showRecent();
-  });
-  input.addEventListener('change', updateStoreNote);
-  updateStoreNote();
-  box.addEventListener('click', (e) => {
-    const hit = e.target.closest('.store-suggestion');
-    if (!hit) return;
-    pickSuggestion(input, box, hit.dataset.value);
-    creditList.focusItem(creditList.el.firstElementChild);
-  });
-  input.addEventListener('keydown', (e) => suggestionKeydown(e, input, box));
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.store-search-wrap')) hideSuggestions(box);
-  });
-}
+import { createItemList, ITEM_BUTTONS_HTML, qtyFieldHTML } from './itemlist.js';
+import { initStoreSearch, rememberStore } from './storesearch.js';
 
 const CREDIT_LAST_REASON_KEY = 'rc_credit_last_reason';
 const CREDIT_REASONS = ['10-Day', 'Damaged Packaging', 'Poor Quality', 'Other'];
@@ -99,6 +53,7 @@ function createCreditItemHTML(id) {
 
 const CREDIT_DRAFT_KEY = 'rc_draft_credit';
 let creditList;
+let storeSearch;
 
 /* Returns the items, or null if any required field is empty (fields get highlighted). */
 export function collectCreditItems(listEl = creditList.el) {
@@ -150,7 +105,7 @@ function resetCreditForm() {
   $('credit-form').querySelector('.draft-note')?.remove();
   localStorage.removeItem(CREDIT_DRAFT_KEY);
   $('credit-store-input').value = '';
-  updateStoreNote();
+  storeSearch.updateNote();
   $('credit-notes').value = '';
   creditList.reset();
   $('credit-success-state').classList.add('hidden');
@@ -183,5 +138,5 @@ export function initCredits() {
   $('credit-form').addEventListener('submit', handleCreditSubmit);
   $('credit-submit-another-btn').addEventListener('click', resetCreditForm);
 
-  initStoreSearch();
+  storeSearch = initStoreSearch({ inputId: 'credit-store-input', boxId: 'store-suggestions', onPick: () => creditList.focusItem(creditList.el.firstElementChild) });
 }
