@@ -7,6 +7,14 @@
 
 ---
 
+## [2026-12-09] — Holes tab
+
+- New Holes tab for reporting missing or low product, with "Report again" in History (`js/holes.js`).
+- Backend: `HoleCode.gs` writes one row per product; `submit.mjs` routes `/api/submit-hole` (`GAS_URL_HOLE`).
+- Released with it: Credits dates itself to today, dropped the Expired and Bad Seal reasons, and chub items have a clearer hint.
+
+---
+
 ## [2026-03-15] — Phase 3 Complete (v1.2 MVP Build Finished)
 
 ### Phase 3: Logic & Security

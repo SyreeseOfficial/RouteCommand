@@ -94,6 +94,14 @@ This is the primary utility of the MVP.
     * **Receipt Upload:** A styled label button with a Gold camera icon. Triggers native camera/gallery.
     * **Submit Button:** A full-width Red (#841b2a) button. Transitions to "Uploading..." in Grey upon being tapped.
 
+### 5.5 Holes (missing or low product)
+Anyone in a store reports missing or low product (a retail item, or a chub in the service case) so Ian gets it in a spreadsheet. A one-item report needs only store and product. The tab looks and behaves like Credits.
+
+* **Form:** Store, then 1 or more item cards (Retail / Chub, Product, Out / Low, optional Quantity left when Low), and one optional Notes box. Product searches the donation item list; unlisted text is sent as typed. Date and reporter are recorded automatically.
+* **History:** "Report again" refills the form from an old report. Drafts and the offline queue work as in Credits.
+* **Backend:** `/api/submit-hole` (env var `GAS_URL_HOLE`) to `HoleCode.gs` (Script property `HOLE_SHEET_ID`). One row per product: Timestamp, Date, Reporter, Store, Type, Product, Status, Qty left, Notes, Done (checkbox), Submission ID (hidden).
+* **Not in v1:** photos, cause, suggested order quantities, store history screen, duplicate warnings, alerts, reports.
+
 ### 5.3 Vehicles & Short Dates (Placeholder Tabs)
 To demonstrate the "Command Center" vision to Owner David, these tabs serve as high-fidelity placeholders.
 
