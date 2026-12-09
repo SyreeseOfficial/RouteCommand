@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-for (const file of ['Code.gs', 'CreditCode.gs', 'DonationCode.gs']) {
+for (const file of ['Code.gs', 'CreditCode.gs', 'DonationCode.gs', 'HoleCode.gs']) {
   const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const fn = src.match(/^function sanitize[\s\S]*?^}/m)[0];
   const sanitize = vm.runInNewContext(`${fn}; sanitize`);
@@ -32,6 +32,7 @@ function fakeSheet() {
       setValue: (v) => { (grid[r - 1] ||= [])[c - 1] = v; return o; },
       setValues: (vs) => { vs.forEach((row, i) => row.forEach((v, j) => { ((grid[r - 1 + i]) ||= [])[c - 1 + j] = v; })); return o; },
       setFontWeight: () => o, setBackground: () => o, setFontColor: () => o,
+      insertCheckboxes: () => o,
     };
     return o;
   };
@@ -86,7 +87,7 @@ test('Code.gs: writes to the Receipts tab, errors clearly if it is missing', () 
 });
 
 test('every doPost takes the script lock and releases it, even on error', () => {
-  for (const file of ['Code.gs', 'CreditCode.gs', 'DonationCode.gs']) {
+  for (const file of ['Code.gs', 'CreditCode.gs', 'DonationCode.gs', 'HoleCode.gs']) {
     const g = loadGas(file, { tabs: { Receipts: null } });
     g.post({ submissionId: 'x' });
     assert.deepEqual([g.log.locks, g.log.releases], [1, 1], file);
@@ -112,6 +113,16 @@ test('DonationCode.gs: one row per item, retry adds nothing', () => {
   post(p); post(p);
   assert.equal(sheet.grid.length, 2);
   assert.equal(sheet.grid[1][9], 'd1');
+});
+
+test('HoleCode.gs: one row per product in column order, retry adds nothing', () => {
+  const { post, sheet } = loadGas('HoleCode.gs');
+  const p = { salesperson: 'A', store: 'S', date: '2026-12-09', timestamp: 't', notes: 'n', submissionId: 'h1',
+    items: [{ type: 'Retail', product: '278', status: 'Low', qtyLeft: '2' }, { type: 'Chub / Deli', product: 'Ham', status: 'Out', qtyLeft: '' }] };
+  assert.equal(post(p).status, 'success');
+  assert.equal(post(p).duplicate, true);
+  assert.equal(sheet.grid.length, 3);              // header + 2 products
+  assert.deepEqual([...sheet.grid[1]], ['t', '2026-12-09', 'A', 'S', 'Retail', '278', 'Low', '2', 'n', false, 'h1']);
 });
 
 test('a request without a submissionId (older app version) is still saved', () => {

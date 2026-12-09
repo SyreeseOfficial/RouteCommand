@@ -66,7 +66,7 @@ No dependencies; browser globals are stubbed in `tests/_env.mjs`.
 
 Push to `main` → Netlify auto-deploys. That's it.
 
-GAS scripts (`Code.gs`, `CreditCode.gs`, `DonationCode.gs`) are deployed manually from the Google Apps Script editor as web apps.
+GAS scripts (`Code.gs`, `CreditCode.gs`, `DonationCode.gs`, `HoleCode.gs`) are deployed manually from the Google Apps Script editor as web apps.
 
 ## Design
 
