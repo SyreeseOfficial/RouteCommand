@@ -5,7 +5,7 @@ import { createItemList, ITEM_BUTTONS_HTML, qtyFieldHTML } from './itemlist.js';
 import { initStoreSearch, rememberStore } from './storesearch.js';
 
 const CREDIT_LAST_REASON_KEY = 'rc_credit_last_reason';
-const CREDIT_REASONS = ['10-Day', 'Damaged Packaging', 'Poor Quality', 'Other'];
+const CREDIT_REASONS = ['10-Day', 'Damaged Packaging', 'Poor Quality', 'Buyback', 'Other'];
 
 function createCreditItemHTML(id) {
   const saved = localStorage.getItem(CREDIT_LAST_REASON_KEY);
