@@ -7,6 +7,13 @@
 
 ---
 
+## [2026-12-10] — "What's new" and version 1.7
+
+- Settings → About: collapsible "What's new" list (static HTML in `index.html`).
+- Version numbers 1.4–1.7 were assigned after the fact; `APP_VERSION` is now 1.7. Each new release adds an entry and bumps `APP_VERSION` (a test checks they match).
+
+---
+
 ## [2026-12-10] — Review before sending
 
 - Settings → Sending: optional review screen (off by default) before any of the four forms is sent.
