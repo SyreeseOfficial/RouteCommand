@@ -12,9 +12,11 @@
   <meta name="description" content="Route Command — Internal Operations & Expense Portal" />
   <title>Route Command</title>
   <script>
-    /* Apply theme before first paint: saved choice, else system preference */
+    /* Apply theme and accent before first paint: saved choice, else system preference */
     try {
       var t = localStorage.getItem('rc_theme');
+      var a = localStorage.getItem('rc_accent');
+      if (a) document.documentElement.dataset.accent = a;
       if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) {
         document.documentElement.classList.add('light');
         document.querySelector('meta[name=theme-color]').content = '#f0f0f0';
@@ -553,12 +555,24 @@
         <!-- APPEARANCE -->
         <div class="settings-section">
           <h3 class="settings-section__title">Appearance</h3>
-          <div class="settings-card settings-card--row">
-            <span class="settings-card__label">Dark mode</span>
-            <label class="toggle" aria-label="Toggle dark mode">
-              <input type="checkbox" id="dark-mode-toggle" checked />
-              <span class="toggle__track"></span>
-            </label>
+          <div class="settings-card">
+            <div class="form-group">
+              <span class="form-label">Theme</span>
+              <div class="pill-toggle" id="theme-toggle" role="group" aria-label="Theme">
+                <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-theme="auto">Auto</button>
+                <button type="button" class="pill-toggle__btn" aria-pressed="false" data-theme="light">Light</button>
+                <button type="button" class="pill-toggle__btn" aria-pressed="false" data-theme="dark">Dark</button>
+              </div>
+            </div>
+            <div class="form-group form-group--flush">
+              <span class="form-label">Accent color</span>
+              <div class="swatches" id="accent-picker" role="group" aria-label="Accent color">
+                <button type="button" class="swatch" aria-pressed="true" data-accent="red">Red</button>
+                <button type="button" class="swatch" aria-pressed="false" data-accent="navy">Navy</button>
+                <button type="button" class="swatch" aria-pressed="false" data-accent="forest">Forest</button>
+                <button type="button" class="swatch" aria-pressed="false" data-accent="plum">Plum</button>
+              </div>
+            </div>
           </div>
         </div>
 

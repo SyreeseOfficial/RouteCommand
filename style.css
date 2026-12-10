@@ -11,8 +11,14 @@
   --color-raised:    #1f1f1f;   /* item cards, dropdowns, modals: lighter = closer to you */
   --color-border:    #222222;
   --color-input-border: #3a3a3a;
-  --color-red:       #841b2a;
-  --color-red-hover: #9e2233;
+  /* Accent: "red" names the default. Settings swaps these three via html[data-accent]. */
+  --color-red:          var(--accent-red);
+  --color-red-hover:    #9e2233;
+  --color-accent-light: #e0707f;   /* accent as text/focus ring on dark surfaces */
+  --accent-red:         #841b2a;
+  --accent-navy:        #24466b;
+  --accent-forest:      #285740;
+  --accent-plum:        #5e2750;
   --color-gold:      #625636;
   --color-gold-light:#7a6b44;
 
@@ -29,8 +35,8 @@
   --color-muted:     #555555;
 
   /* Interactive */
-  --color-focus:     #e0707f;
-  --color-focus-glow: rgba(224,112,127,0.25);
+  --color-focus:     var(--color-accent-light);
+  --color-focus-glow: color-mix(in srgb, var(--color-focus) 25%, transparent);
 
   /* Overlays that must flip in light mode */
   --color-inset:        rgba(255,255,255,0.03);
@@ -39,8 +45,9 @@
 
   /* Text-safe variants (WCAG AA, 4.5:1) of the brand colors, for text on the dark surfaces */
   --color-gold-text:    #b8a06a;
-  --color-red-text:     #e0707f;
+  --color-red-text:     var(--color-accent-light);
   --color-blue-text:    #6fb0e0;
+  --color-credit-text:  #e0707f;
   --color-error-text:   #e06666;
   --color-success-text: #2d9e5f;
   --color-success:   #2d9e5f;
@@ -81,8 +88,8 @@ html.light {
   --color-subtext: #555555;
   --color-muted:   #999999;
   --color-input-border: #8c8c8c;
-  --color-focus:   #841b2a;
-  --color-focus-glow: rgba(132,27,42,0.2);
+  --color-focus:   var(--color-red);
+  --color-focus-glow: color-mix(in srgb, var(--color-focus) 20%, transparent);
   --color-inset:        rgba(0,0,0,0.03);
   --color-hover:        rgba(0,0,0,0.05);
   --color-hover-strong: rgba(0,0,0,0.1);
@@ -90,11 +97,16 @@ html.light {
   --shadow-card:   0 4px 24px rgba(0,0,0,0.1);
 
   --color-gold-text:    #625636;
-  --color-red-text:     #841b2a;
+  --color-red-text:     var(--color-red);
   --color-blue-text:    #2a6084;
+  --color-credit-text:  var(--accent-red);
   --color-error-text:   #b32d2d;
   --color-success-text: #1a7040;
 }
+
+html[data-accent="navy"]   { --color-red: var(--accent-navy);   --color-red-hover: #2f5a88; --color-accent-light: #7ea8d8; }
+html[data-accent="forest"] { --color-red: var(--accent-forest); --color-red-hover: #336e51; --color-accent-light: #6cbd8f; }
+html[data-accent="plum"]   { --color-red: var(--accent-plum);   --color-red-hover: #763265; --color-accent-light: #cf8cbd; }
 
 /* ── 2. GLOBAL RESET ───────────────────────────────────────── */
 *, *::before, *::after {
@@ -347,7 +359,7 @@ img, svg { display: block; }
 }
 
 .nav-item.active {
-  background: rgba(132, 27, 42, 0.15);
+  background: color-mix(in srgb, var(--color-red) 15%, transparent);
   color: var(--color-red-text);
 }
 
@@ -628,7 +640,7 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
 @media (hover: hover) {
   .btn--red:hover {
     background: var(--color-red-hover);
-    box-shadow: 0 4px 16px rgba(132,27,42,0.4);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-red) 40%, transparent);
   }
 }
 
@@ -756,7 +768,7 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
   margin-top: 0.625rem;
 }
 
-/* Label left, select right (same shape as the Dark mode row) */
+/* Label left, select right (same shape as the other rows) */
 .settings-card--row + .settings-card--row { margin-top: 0.75rem; }
 .settings-card--row .settings-select { flex: 0 1 60%; min-height: 44px; }
 
@@ -768,60 +780,46 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
   margin-bottom: 0.75rem;
 }
 
-/* ── 17. TOGGLE ────────────────────────────────────────────── */
-.toggle {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 26px;
-  flex-shrink: 0;
+/* ── 17. ACCENT SWATCHES ───────────────────────────────────── */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 48px;
+  padding: 0.625rem 0.25rem;
+  font-size: var(--fs-sm);
+  color: var(--color-subtext);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
 }
 
-.toggle input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-  position: absolute;
-}
-
-.toggle__track {
-  position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  background: var(--color-muted);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.toggle__track::after {
+.swatch::before {
   content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #ffffff;
-  transition: transform var(--transition-fast);
+  background: var(--swatch);
 }
 
-.toggle input:focus-visible + .toggle__track {
-  outline: 2px solid var(--color-gold-text);
-  outline-offset: 2px;
-}
+.swatch[data-accent="red"]    { --swatch: var(--accent-red); }
+.swatch[data-accent="navy"]   { --swatch: var(--accent-navy); }
+.swatch[data-accent="forest"] { --swatch: var(--accent-forest); }
+.swatch[data-accent="plum"]   { --swatch: var(--accent-plum); }
 
-.toggle input:checked + .toggle__track {
-  background: var(--color-red);
-}
-
-.toggle input:checked + .toggle__track::after {
-  transform: translateX(18px);
+.swatch[aria-pressed="true"] {
+  border-color: var(--color-input-border);
+  background: var(--color-hover);
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 /* ── 18. KEYBOARD UP ───────────────────────────────────────── */
 /* The on-screen keyboard shrinks the viewport: keep toasts at its edge and tips out of the form. */
-body:has(input:focus:not([type=checkbox]), select:focus, textarea:focus) .toast-stack { bottom: 0.75rem; }
-body:has(input:focus:not([type=checkbox]), select:focus, textarea:focus) .tip { display: none; }   /* never over a form being filled in */
+body:has(input:focus, select:focus, textarea:focus) .toast-stack { bottom: 0.75rem; }
+body:has(input:focus, select:focus, textarea:focus) .tip { display: none; }   /* never over a form being filled in */
 
 
 /* ── 19. ANIMATIONS ────────────────────────────────────────── */
@@ -1120,9 +1118,9 @@ body:has(input:focus:not([type=checkbox]), select:focus, textarea:focus) .tip { 
   font-weight: 700;
   padding: 0.15em 0.5em;
   border-radius: 100px;
-  background: rgba(132,27,42,0.15);
-  color: #e05060;
-  border: 1px solid rgba(132,27,42,0.3);
+  background: color-mix(in srgb, var(--color-red) 15%, transparent);
+  color: var(--color-red-text);
+  border: 1px solid color-mix(in srgb, var(--color-red) 30%, transparent);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1174,9 +1172,9 @@ details[open] > .bookmark-guide__title::after { transform: rotate(180deg); }
   height: 26px;
   min-width: 26px;
   border-radius: 50%;
-  background: rgba(132,27,42,0.15);
-  border: 1px solid rgba(132,27,42,0.3);
-  color: #e05060;
+  background: color-mix(in srgb, var(--color-red) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-red) 30%, transparent);
+  color: var(--color-red-text);
   font-size: var(--fs-xs);
   font-weight: 700;
   flex-shrink: 0;
@@ -1334,7 +1332,7 @@ details[open] > .bookmark-guide__title::after { transform: rotate(180deg); }
   text-transform: uppercase;
 }
 .history-type--receipt  { color: var(--color-gold-text); }
-.history-type--credit   { color: var(--color-red-text); }
+.history-type--credit   { color: var(--color-credit-text); }
 .history-type--donation { color: var(--color-blue-text); }
 .history-type--holes    { color: var(--color-text); }
 
@@ -1603,7 +1601,7 @@ html:has(#history-view.active) { overscroll-behavior-y: contain; }
     background: linear-gradient(to top, var(--bar-bg) 75%, transparent);
   }
   /* Keyboard up: back to its place at the end of the form */
-  body:has(input:focus:not([type=checkbox]), select:focus, textarea:focus) .submit-bar { position: static; }
+  body:has(input:focus, select:focus, textarea:focus) .submit-bar { position: static; }
 }
 
 @media (min-width: 1024px) {

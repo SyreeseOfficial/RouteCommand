@@ -7,6 +7,13 @@
 
 ---
 
+## [2026-12-09] — Appearance settings
+
+- Dark mode switch replaced by Theme: Auto / Light / Dark.
+- Accent color picker: Red (default), Navy, Forest, Plum.
+
+---
+
 ## [2026-12-09] — Holes tab
 
 - New Holes tab for reporting missing or low product, with "Report again" in History (`js/holes.js`).

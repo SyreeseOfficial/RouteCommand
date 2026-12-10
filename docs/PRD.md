@@ -110,7 +110,7 @@ To demonstrate the "Command Center" vision to Owner David, these tabs serve as h
 
 ### 5.4 Settings Tab (Utility)
 * **Active Profile:** Displays "Active Identity: [Name]" based on localStorage.
-* **Appearance:** A functional toggle for Light/Dark mode (Internal CSS variable swap, though the app defaults to Dark).
+* **Appearance:** Theme (Auto / Light / Dark; Auto follows the device) and an accent color (Red default, Navy, Forest, Plum). CSS variable swap, saved on the device.
 * **System:** A "Reset Application" button that clears localStorage to allow for a "logout" or passcode reset.
 
 ---

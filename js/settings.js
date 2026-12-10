@@ -5,7 +5,6 @@ import { outbox, queuedCount } from './outbox.js';
 import { updateQueueBadge } from './queue.js';
 
 const resetBtn         = document.getElementById('reset-btn');
-const darkModeToggle   = document.getElementById('dark-mode-toggle');
 const defaultVehicleEl = document.getElementById('default-vehicle');
 
 export async function initIdentity() {
@@ -108,19 +107,38 @@ if (resetBtn) {
   });
 }
 
-if (darkModeToggle) {
-  /* The <head> script already applied the saved or system theme; just sync the toggle */
-  darkModeToggle.checked = !document.documentElement.classList.contains('light');
+/* Appearance. Auto and Red are the defaults, so they store nothing. */
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+const themeBtns  = document.querySelectorAll('#theme-toggle [data-theme]');
+const accentBtns = document.querySelectorAll('#accent-picker [data-accent]');
 
-  darkModeToggle.addEventListener('change', () => {
-    const dark = darkModeToggle.checked;
-    document.querySelector('meta[name=theme-color]').content = dark ? '#0b0b0b' : '#f0f0f0';
-    document.documentElement.classList.toggle('light', !dark);
-    /* Choosing what the phone already uses means "follow my phone": store nothing, so the theme keeps following it */
-    if (dark === !matchMedia('(prefers-color-scheme: light)').matches) localStorage.removeItem('rc_theme');
-    else localStorage.setItem('rc_theme', dark ? 'dark' : 'light');
-  });
+function applyTheme() {
+  const choice = localStorage.getItem('rc_theme') || 'auto';
+  const light = choice === 'light' || (choice === 'auto' && systemLight.matches);
+  document.documentElement.classList.toggle('light', light);
+  document.querySelector('meta[name=theme-color]').content = light ? '#f0f0f0' : '#0b0b0b';
+  themeBtns.forEach(b => setPill(b, b.dataset.theme === choice));
 }
+
+function applyAccent() {
+  const choice = localStorage.getItem('rc_accent') || 'red';
+  document.documentElement.dataset.accent = choice;
+  accentBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.accent === choice));
+}
+
+themeBtns.forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.theme === 'auto') localStorage.removeItem('rc_theme');
+  else localStorage.setItem('rc_theme', b.dataset.theme);
+  applyTheme();
+}));
+accentBtns.forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.accent === 'red') localStorage.removeItem('rc_accent');
+  else localStorage.setItem('rc_accent', b.dataset.accent);
+  applyAccent();
+}));
+systemLight.addEventListener('change', applyTheme);   // Auto follows the phone while the app is open
+applyTheme();
+applyAccent();
 
 /* ── Bookmark guide ─── */
 const BOOKMARK_CONTENT = {
