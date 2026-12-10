@@ -140,6 +140,16 @@ systemLight.addEventListener('change', applyTheme);   // Auto follows the phone 
 applyTheme();
 applyAccent();
 
+/* Review before sending: off is the default, so it stores nothing (js/submit.js reads rc_review) */
+const reviewBtns = document.querySelectorAll('#review-toggle [data-review]');
+const applyReview = () => reviewBtns.forEach(b => setPill(b, (b.dataset.review === 'on') === !!localStorage.getItem('rc_review')));
+reviewBtns.forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.review === 'on') localStorage.setItem('rc_review', '1');
+  else localStorage.removeItem('rc_review');
+  applyReview();
+}));
+applyReview();
+
 /* ── Bookmark guide ─── */
 const BOOKMARK_CONTENT = {
   ios: {

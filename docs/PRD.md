@@ -110,6 +110,7 @@ To demonstrate the "Command Center" vision to Owner David, these tabs serve as h
 
 ### 5.4 Settings Tab (Utility)
 * **Active Profile:** Displays "Active Identity: [Name]" based on localStorage.
+* **Review before sending:** Off by default. When on, every form shows a summary (items, notes, receipt photo) with Edit and Send before anything is sent. Saved on the device.
 * **Appearance:** Theme (Auto / Light / Dark; Auto follows the device) and an accent color (Red default, Navy, Forest, Plum). CSS variable swap, saved on the device.
 * **System:** A "Reset Application" button that clears localStorage to allow for a "logout" or passcode reset.
 

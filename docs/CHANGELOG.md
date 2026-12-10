@@ -7,6 +7,12 @@
 
 ---
 
+## [2026-12-10] — Review before sending
+
+- Settings → Sending: optional review screen (off by default) before any of the four forms is sent.
+
+---
+
 ## [2026-12-09] — Appearance settings
 
 - Dark mode switch replaced by Theme: Auto / Light / Dark.

@@ -523,6 +523,19 @@
           </div>
         </div>
 
+        <!-- SENDING -->
+        <div class="settings-section">
+          <h3 class="settings-section__title">Sending</h3>
+          <div class="settings-card">
+            <span class="form-label">Review before sending</span>
+            <div class="pill-toggle" id="review-toggle" role="group" aria-label="Review before sending">
+              <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-review="off">Off</button>
+              <button type="button" class="pill-toggle__btn" aria-pressed="false" data-review="on">On</button>
+            </div>
+            <p class="settings-hint">Shows a summary to check before any form is sent.</p>
+          </div>
+        </div>
+
         <!-- APP SETUP -->
         <div class="settings-section" id="app-setup-section">
           <h3 class="settings-section__title">Add to home screen</h3>
@@ -605,6 +618,17 @@
       <div class="confirm__actions">
         <button type="button" class="btn btn--outline" id="confirm-cancel">Cancel</button>
         <button type="button" class="btn btn--gold" id="confirm-ok">Continue</button>
+      </div>
+    </dialog>
+
+    <!-- REVIEW BEFORE SENDING -->
+    <dialog class="modal review-modal" id="review-modal" aria-labelledby="review-title">
+      <h3 class="review__title" id="review-title"></h3>
+      <p class="review__sub" id="review-sub"></p>
+      <div class="review__body" id="review-body"></div>
+      <div class="confirm__actions">
+        <button type="button" class="btn btn--outline" id="review-edit">Edit</button>
+        <button type="button" class="btn btn--red" id="review-send"></button>
       </div>
     </dialog>
 
