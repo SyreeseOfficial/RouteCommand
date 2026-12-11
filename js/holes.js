@@ -24,6 +24,7 @@ function createHoleItemHTML(id) {
           <input type="text" class="form-input" id="hi-${id}-name" placeholder="Search item or #…" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="next" data-fname="name" />
           <div class="store-suggestions hidden" role="listbox" aria-label="Item suggestions"></div>
         </div>
+        <p class="field-hint">Don't know the item number? Type any name or description and submit it.</p>
       </div>
       <div class="pill-toggle" role="group" aria-label="Status">
         <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-status-btn="Out">Out</button>

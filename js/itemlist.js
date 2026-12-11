@@ -86,9 +86,10 @@ const iconBtn = (cls, attr, label, paths) => `
   <button type="button" class="${cls}" ${attr} aria-label="${label}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">${paths}</svg>
   </button>`;
-export const ITEM_BUTTONS_HTML =
-  iconBtn('item-card__dup', 'data-duplicate', 'Duplicate item', '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>') +
+export const ITEM_REMOVE_HTML =
   iconBtn('item-card__remove', 'data-remove', 'Remove item', '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>');
+export const ITEM_BUTTONS_HTML =
+  iconBtn('item-card__dup', 'data-duplicate', 'Duplicate item', '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>') + ITEM_REMOVE_HTML;
 
 /* Labeled quantity stepper shared by both item cards (the label is a span: a <label> would forward taps to the − button) */
 export const qtyFieldHTML = () => `

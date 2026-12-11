@@ -1,7 +1,7 @@
 /* Route Command — credits form */
 import { $, today, plural, getName, markInvalid, focusFirstInvalid, enterAsNext } from './util.js';
 import { submitForm, autosaveDraft, loadDraft, draftFilled, showDraftNote } from './submit.js';
-import { createItemList, ITEM_BUTTONS_HTML, qtyFieldHTML } from './itemlist.js';
+import { createItemList, ITEM_REMOVE_HTML, qtyFieldHTML } from './itemlist.js';
 import { initStoreSearch, rememberStore } from './storesearch.js';
 
 const CREDIT_LAST_REASON_KEY = 'rc_credit_last_reason';
@@ -17,7 +17,7 @@ function createCreditItemHTML(id) {
         <div class="pill-toggle" role="group" aria-label="Item type">
           <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-type-btn="retail">Retail</button>
           <button type="button" class="pill-toggle__btn" aria-pressed="false" data-type-btn="chub">Chub</button>
-        </div>${ITEM_BUTTONS_HTML}
+        </div>${ITEM_REMOVE_HTML}
       </div>
       <div data-fields-type="retail">
         <div class="item-card__row">
@@ -27,6 +27,7 @@ function createCreditItemHTML(id) {
           </div>
           ${qtyFieldHTML()}
         </div>
+        <p class="field-hint">Don't know the item number? Type any name or description and submit it.</p>
       </div>
       <div class="hidden" data-fields-type="chub">
         <div class="item-field store-search-wrap--spaced">
