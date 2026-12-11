@@ -2,7 +2,7 @@
 export const AUTH_KEY             = 'rc_auth';
 export const NAME_KEY             = 'rc_employee_name';
 export const RECIPIENT            = 'Ian';   // who receives receipts and credit requests
-export const APP_VERSION = '1.7';
+export const APP_VERSION = '1.8';
 /* Short commit hash, injected by esbuild --define at deploy time; 'dev' when running unbundled */
 export const BUILD = typeof __BUILD__ === 'undefined' ? 'dev' : __BUILD__.slice(0, 7);
 export const ERROR_KEY = 'rc_last_error';

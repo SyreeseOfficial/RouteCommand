@@ -109,7 +109,8 @@ To demonstrate the "Command Center" vision to Owner David, these tabs serve as h
 * **Short Dates:** Icon: Barcode. Text: "Warehouse inventory alerts coming soon. Real-time visibility on stock expiring soon so employees can move product before it expires."
 
 ### 5.4 Settings Tab (Utility)
-* **Active Profile:** Displays "Active Identity: [Name]" based on localStorage.
+* **Active Profile:** Name picker in Settings. The header name tag was removed in v1.8; a Connection row (Online / Offline / N waiting to send) in Settings replaces its status.
+* **Extras:** Confetti on send (red and gold, off by default, only for a confirmed send, skipped under reduced motion). Greeting (on by default): one random line from a list of 30 (uses the first name, sometimes the time of day), picked once per app open and shown at the top of Credits. Loading jokes (on by default): a random line on every Send button while sending, rotating every 3 seconds, never the same line twice in a row. All saved on the device.
 * **Review before sending:** Off by default. When on, every form shows a summary (items, notes, receipt photo) with Edit and Send before anything is sent. Saved on the device.
 * **Appearance:** Theme (Auto / Light / Dark; Auto follows the device) and an accent color (Red default, Navy, Forest, Plum). CSS variable swap, saved on the device.
 * **System:** A "Reset Application" button that clears localStorage to allow for a "logout" or passcode reset.

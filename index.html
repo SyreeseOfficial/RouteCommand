@@ -146,12 +146,10 @@
           <span class="nav-item__label">Settings</span>
         </button>
       </nav>
-      <button type="button" class="whoami whoami--sidebar" data-goto-settings aria-label="Signed in. Open settings"><span class="whoami__dot" aria-hidden="true"></span><span class="whoami__text"></span></button>
     </aside>
 
     <!-- MOBILE HEADER -->
     <header class="mobile-header">
-      <button type="button" class="whoami" data-goto-settings aria-label="Signed in. Open settings"><span class="whoami__dot" aria-hidden="true"></span><span class="whoami__text"></span></button>
       <button type="button" class="hamburger" popovertarget="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </header>
 
@@ -309,6 +307,7 @@
 
       <!-- CREDITS VIEW -->
       <section id="credits-view" class="view active" aria-label="Credits">
+        <p class="greeting hidden" id="greeting"></p>
         <div class="view__header">
           <h2 class="view__title">Credits</h2>
           <p class="view__sub">Submit a store credit request to <span data-recipient></span>.</p>
@@ -521,6 +520,10 @@
               <option value="Personal Vehicle">Personal Vehicle</option>
             </select>
           </div>
+          <div class="settings-card settings-card--row">
+            <span class="settings-card__label">Connection</span>
+            <span class="settings-card__value" id="sync-status" aria-live="polite">Online</span>
+          </div>
         </div>
 
         <!-- SENDING -->
@@ -533,6 +536,35 @@
               <button type="button" class="pill-toggle__btn" aria-pressed="false" data-review="on">On</button>
             </div>
             <p class="settings-hint">Shows a summary to check before any form is sent.</p>
+          </div>
+        </div>
+
+        <!-- FUN -->
+        <div class="settings-section settings-section--extras">
+          <h3 class="settings-section__title">Extras</h3>
+          <div class="settings-card">
+            <span class="form-label">Confetti on send</span>
+            <div class="pill-toggle" id="confetti-toggle" role="group" aria-label="Confetti on send">
+              <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-confetti="off">Off</button>
+              <button type="button" class="pill-toggle__btn" aria-pressed="false" data-confetti="on">On</button>
+            </div>
+            <p class="settings-hint">A red and gold burst when a form reaches the office.</p>
+          </div>
+          <div class="settings-card">
+            <span class="form-label">Greeting</span>
+            <div class="pill-toggle" id="greeting-toggle" role="group" aria-label="Greeting">
+              <button type="button" class="pill-toggle__btn" aria-pressed="false" data-greeting="off">Off</button>
+              <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-greeting="on">On</button>
+            </div>
+            <p class="settings-hint">A random hello with your name at the top of Credits.</p>
+          </div>
+          <div class="settings-card">
+            <span class="form-label">Loading jokes</span>
+            <div class="pill-toggle" id="jokes-toggle" role="group" aria-label="Loading jokes">
+              <button type="button" class="pill-toggle__btn" aria-pressed="false" data-jokes="off">Off</button>
+              <button type="button" class="pill-toggle__btn pill-toggle__btn--active" aria-pressed="true" data-jokes="on">On</button>
+            </div>
+            <p class="settings-hint">Silly lines on the Send button while a form is going out.</p>
           </div>
         </div>
 
@@ -598,6 +630,13 @@
           </div>
           <details class="settings-card changelog">
             <summary class="bookmark-guide__title">What’s new</summary>
+            <h4 class="changelog__version">v1.8 <span class="changelog__date">Dec 11, 2026</span></h4>
+            <ul class="changelog__list">
+              <li>Optional confetti when a form is sent.</li>
+              <li>Random greeting at the top of Credits (can be turned off).</li>
+              <li>Silly lines on the Send button (can be turned off).</li>
+              <li>The name tag in the header is gone; connection status moved to Settings.</li>
+            </ul>
             <h4 class="changelog__version">v1.7 <span class="changelog__date">Dec 10, 2026</span></h4>
             <ul class="changelog__list">
               <li>Choose Auto, Light or Dark theme, and an accent color.</li>

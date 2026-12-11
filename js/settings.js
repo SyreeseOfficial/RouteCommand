@@ -3,6 +3,7 @@ import { $, plural, catalog, confirmDialog, showToast, showTip, dismiss, setPill
 import { navigateTo } from './nav.js';
 import { outbox, queuedCount } from './outbox.js';
 import { updateQueueBadge } from './queue.js';
+import { greetingText, pickGreeting } from './fun.js';
 
 const resetBtn         = document.getElementById('reset-btn');
 const defaultVehicleEl = document.getElementById('default-vehicle');
@@ -17,7 +18,7 @@ export async function initIdentity() {
   settingsSel.innerHTML = opts;
   document.querySelectorAll('[data-recipient]').forEach(el => { el.textContent = RECIPIENT; });
 
-  const sync = () => { settingsSel.value = getName(); updateQueueBadge(); };
+  const sync = () => { settingsSel.value = getName(); updateQueueBadge(); renderGreeting(); };
   if (NAMES.includes(getName())) { sync(); showInstallTip(); } else gate.classList.remove('hidden');
 
   gateSel.addEventListener('change', () => { $('name-gate-error').textContent = ''; });
@@ -31,6 +32,7 @@ export async function initIdentity() {
   settingsSel.addEventListener('change', () => {
     localStorage.setItem(NAME_KEY, settingsSel.value);
     updateQueueBadge();
+    renderGreeting();
     showToast(`Submitting as ${settingsSel.value} now`);
   });
 }
@@ -149,6 +151,30 @@ reviewBtns.forEach(b => b.addEventListener('click', () => {
   applyReview();
 }));
 applyReview();
+
+/* Extras. Confetti stores rc_confetti when on; jokes and greeting store rc_no_jokes / rc_no_greeting when off. */
+const bindToggle = (id, attr, key, onWhen) => {
+  const btns = document.querySelectorAll(`#${id} [data-${attr}]`);
+  const paint = () => btns.forEach(b => setPill(b, (b.dataset[attr] === 'on') === (!!localStorage.getItem(key) === onWhen)));
+  btns.forEach(b => b.addEventListener('click', () => {
+    if ((b.dataset[attr] === 'on') === onWhen) localStorage.setItem(key, '1'); else localStorage.removeItem(key);
+    paint();
+  }));
+  paint();
+};
+bindToggle('confetti-toggle', 'confetti', 'rc_confetti', true);
+bindToggle('jokes-toggle', 'jokes', 'rc_no_jokes', false);
+bindToggle('greeting-toggle', 'greeting', 'rc_no_greeting', false);
+$('greeting-toggle').addEventListener('click', () => renderGreeting());
+
+/* One random greeting per app open; it stays put while the app is open */
+const greetingTemplate = pickGreeting('');
+function renderGreeting() {
+  const el = $('greeting');
+  el.textContent = localStorage.getItem('rc_no_greeting') ? '' : greetingText(greetingTemplate, getName(), new Date().getHours());
+  el.classList.toggle('hidden', !el.textContent);
+}
+renderGreeting();
 
 /* ── Bookmark guide ─── */
 const BOOKMARK_CONTENT = {

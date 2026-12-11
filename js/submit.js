@@ -1,5 +1,6 @@
 /* Route Command — form submission: drafts, send, queue fallback */
 import { summaryHTML } from './summary.js';
+import { runJokes, confetti } from './fun.js';
 import { $, esc, plural, openModal, closeModal, isNetworkError, newId, postJSON, recordError, resetSuccess, submitLabel, RECIPIENT } from './util.js';
 import { outbox } from './outbox.js';
 import { updateQueueBadge, requestSync } from './queue.js';
@@ -52,7 +53,7 @@ export async function submitForm({ draftKey, endpoint, payload: basePayload, btn
   if (btn.disabled) return;
   if (localStorage.getItem('rc_review') && !await reviewDialog({ type, data, notes: basePayload.notes?.trim(), photo: basePayload.imageData, sendLabel: navigator.onLine ? 'Send' : 'Save for later' })) return;
   btn.disabled  = true;
-  btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Submitting…';
+  const stopJokes = runJokes(btn, 'Submitting…');
   window.addEventListener('beforeunload', beforeUnloadHandler);
 
   let errEl = btn.parentElement.querySelector('.submit-error');
@@ -100,6 +101,7 @@ export async function submitForm({ draftKey, endpoint, payload: basePayload, btn
     markSynced();
     if (draftKey) localStorage.removeItem(draftKey);
     showSuccess(false);
+    confetti();   // only for a confirmed send, not "saved offline"
     navigator.vibrate?.(10);   // Android only; iOS ignores it
   } catch (err) {
     const queued = isNetworkError(err) && stored && await outbox.put({ ...rec, status: 'queued' }).then(() => true, () => false);
@@ -118,6 +120,7 @@ export async function submitForm({ draftKey, endpoint, payload: basePayload, btn
         : err.message;
     }
   } finally {
+    stopJokes();
     window.removeEventListener('beforeunload', beforeUnloadHandler);
     btn.disabled    = false;
     btn.textContent = submitLabel(btn);

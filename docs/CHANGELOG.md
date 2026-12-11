@@ -7,6 +7,13 @@
 
 ---
 
+## [2026-12-11] — Extras and version 1.8
+
+- Settings → Extras: confetti on send (off), random greeting (on; `rc_no_greeting` when off), loading jokes (on; `rc_no_jokes` when off). Code in `js/fun.js`; jokes run inside `submitForm`, so every Send button gets them.
+- Removed the header/sidebar name tag (`.whoami`). Offline / unsent status now shows as a Connection row in Settings (`#sync-status`, set by `updateQueueBadge`).
+
+---
+
 ## [2026-12-10] — "What's new" and version 1.7
 
 - Settings → About: collapsible "What's new" list (static HTML in `index.html`).

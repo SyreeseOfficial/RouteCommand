@@ -46,10 +46,9 @@ window.addEventListener('popstate', () => {
   navigateTo(VALID_VIEWS.has(seg) ? seg : 'credits', false);
 });
 
-/* "View in history" links on success screens, and the name button in the header */
+/* "View in history" links on success screens */
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-goto-history]')) navigateTo('history');
-  else if (e.target.closest('[data-goto-settings]')) navigateTo('settings');
 });
 
 /* Sidebar and phone menu */

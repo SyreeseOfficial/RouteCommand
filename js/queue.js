@@ -1,5 +1,5 @@
 /* Route Command — page side of the offline queue (storage and sending: outbox.js) */
-import { $, plural, newId, showToast, submitLabel, recordError, getName } from './util.js';
+import { $, plural, newId, showToast, submitLabel, recordError } from './util.js';
 import { outbox, flushOutbox, queuedCount, getMeta } from './outbox.js';
 import { loadHistory, saveHistory, markSynced, lastSynced } from './history.js';
 
@@ -13,13 +13,10 @@ export async function updateQueueBadge() {
     if (nav.hasAttribute('aria-label')) nav.setAttribute('aria-label', n ? `History, ${n} waiting to send` : 'History');
   });
 
-  /* Who is signed in, and whether anything is stuck: shown in the header (phone) and sidebar (desktop) */
-  const state = !navigator.onLine ? 'Offline' : n ? `${n} waiting` : '';
-  document.querySelectorAll('.whoami').forEach(el => {
-    el.querySelector('.whoami__text').textContent = [getName() || 'Choose name', state].filter(Boolean).join(' · ');
-    el.classList.toggle('whoami--warn', !!state);
-    el.setAttribute('aria-label', `${getName() || 'No name set'}${state ? `, ${state}` : ''}. Open settings`);
-  });
+  /* Online / offline / unsent count, shown in Settings */
+  const state = !navigator.onLine ? 'Offline' : n ? `${n} waiting to send` : 'Online';
+  const el = document.getElementById('sync-status');
+  if (el) { el.textContent = state; el.classList.toggle('settings-card__value--warn', state !== 'Online'); }
 }
 
 /* Ask the browser to send the outbox even if the app is closed (Chrome/Android; elsewhere the page does it) */

@@ -1563,22 +1563,9 @@ html:has(#history-view.active) { overscroll-behavior-y: contain; }
   text-decoration: underline;
 }
 
-.whoami {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin-left: auto;
-  padding: 0 0.25rem;
-  max-width: 55%;
-  font-size: var(--fs-sm);
-  color: var(--color-subtext);
-}
-.mobile-header .whoami { margin-left: 0; }
-.whoami--sidebar { margin: auto 0 0; max-width: none; padding: 0 0.75rem; }
-.whoami__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.whoami__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); }
-.whoami--warn .whoami__dot { background: var(--color-gold-text); }
+.greeting { font-size: var(--fs-lg); font-weight: 600; color: var(--color-gold-text); margin-bottom: 1rem; }
+.settings-section--extras .settings-card + .settings-card { margin-top: 0.75rem; }
+.settings-card__value--warn { color: var(--color-gold-text); }
 
 .collapse {
   display: grid;
